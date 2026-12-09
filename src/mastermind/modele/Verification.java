@@ -5,12 +5,29 @@
 package mastermind.modele;
 import java.util.Random;
 import java.util.Arrays;
+import java.util.ArrayList;
+
 
 /**
  *
  * @author Claire
  */
 public class Verification {
+    
+    static void afficherLigne(int numero,Essaie essai){
+        if (essai == null) {
+            System.out.println(numero + "       ....       -    -");
+        } 
+        
+        else {
+            System.out.println(numero + "       "
+                    + essai.getProposition().getCode()
+                    + "       "
+                    + essai.getResultat().getBienPlaces()
+                    + "    "
+                    + essai.getResultat().getMalPlaces());
+        }
+    }
 
     public static void main(String[] args) {
         
@@ -113,6 +130,7 @@ public class Verification {
         }
         System.out.println();*/
         
+        /*
         String[] secret = {"RBRV"};
         String[] propositions = {"BRRR","JJOO","BRRR"};
         
@@ -126,14 +144,45 @@ public class Verification {
         System.out.println("("+resultat.getBienPlaces()+","+resultat.getMalPlaces()+")");
         }
         
-        /*on ne peut jamais avoir 3BP et 1MP car le dernier est soit faux sois bon mais ne peut pas être bon et mal placé.
+        on ne peut jamais avoir 3BP et 1MP car le dernier est soit faux sois bon mais ne peut pas être bon et mal placé.
         Après trois exacts, il reste une seule position. Si les deux dernières couleurs sont égales, on a 4 BP ; si elles diffèrent, on a 3 BP et 0 MP.
         */
         
         
+        Combinaison secret = new Combinaison("RBRV");
+        
+        ArrayList<Essaie> historique = new ArrayList<>();
+        
+        Combinaison c1 = new Combinaison("JJOO");
+        Resultat r1 = Evaluateur.evaluer(secret, c1);
+        Essaie e1 = new Essaie(c1,r1);
+        historique.add(e1);
+        
+        Combinaison c2 = new Combinaison("RRRR");
+        Resultat r2 = Evaluateur.evaluer(secret, c2);
+        Essaie e2 = new Essaie(c2,r2);
+        historique.add(e2);
+        
+        Combinaison c3 = new Combinaison("BRRR");
+        Resultat r3 = Evaluateur.evaluer(secret, c3);
+        Essaie e3 = new Essaie(c3,r3);
+        historique.add(e3);      
+        
+        Essaie deux = historique.get(1);
+        
+        System.out.println("Essai 2 : code : "+ deux.getProposition().getCode());
+        System.out.println("Essai 2 : BP : "+ deux.getResultat().getBienPlaces());
+        System.out.println("Essai 2 : MP : "+ deux.getResultat().getMalPlaces());
         
         
-        
-        
+        for (int i = 0; i < 10; i++) {
+
+            if (i < historique.size()) {
+                afficherLigne(i + 1, historique.get(i));
+            } else {
+                afficherLigne(i + 1, null);
+            }
+        }
     }
+    
 }
