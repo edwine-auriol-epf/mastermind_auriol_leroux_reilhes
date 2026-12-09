@@ -183,6 +183,43 @@ public class Verification {
                 afficherLigne(i + 1, null);
             }
         }
-    }
+        
+        Partie p = new Partie(new Combinaison("RBRV"));
+
+        System.out.println(p.getSecretRevele());
+
+        System.out.println(p.proposer("XYZ"));
+        System.out.println(p.getNombreEssais());
+
+        System.out.println(p.proposer("b r r r"));
+        System.out.println(p.getNombreEssais());
+        
+        System.out.println();
+        
+        Partie p2 = new Partie(new Combinaison("RBRV"));
+
+        for (int i = 0; i < 9; i++) {
+            p.proposer("JJOO");
+        }
+
+        p2.proposer("RBRV");
+
+        System.out.println(p2.getEtat());
+        System.out.println(p2.getNombreEssais());
+        System.out.println(p2.getSecretRevele());
+
+        System.out.println(p2.proposer("JJOO"));
+        
+        System.out.println();
     
+        Partie p3 = new Partie(new Combinaison("RBRV"));
+
+        for (int i = 0; i < 10; i++) {
+           p3.proposer("JJOO");
+        }
+
+        System.out.println(p3.getEtat());
+        System.out.println(p3.getNombreEssais());
+        System.out.println(p3.getSecretRevele());
+    }
 }
